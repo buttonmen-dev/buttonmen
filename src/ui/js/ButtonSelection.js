@@ -207,15 +207,26 @@ ButtonSelection.updateButtonSelectTd = function(player) {
 
 ButtonSelection.updateButtonList = function(player, limitid) {
   if (limitid) {
-    var buttonText = $('#' + player + '_button_chosen > a > span').text();
-    var delimiterIdx = buttonText.indexOf(':');
-    if (delimiterIdx >= 0) {
-      ButtonSelection.activity[player + 'Button'] =
-        buttonText.substr(0, delimiterIdx);
+    // Chosen not always available, read <select> directly
+    var buttonVal = $('#' + player + '_button').val();
+    if (buttonVal) {
+      ButtonSelection.activity[player + 'Button'] = buttonVal;
     }
 
     var optsTag = 
       '#' + ButtonSelection.getLimitSelectid(player, limitid) + ' option';
+
+    // mobile multi-selects add to the selection rather than replacing it,
+    // so drop ANY once a specific choice has been made
+    if ($(optsTag + ':selected').length > 1) {
+      $(optsTag + '[value="ANY"]').prop('selected', false);
+    }
+
+    // with nothing selected, the user most likely wants ANY
+    if (!$(optsTag + ':selected').length) {
+      $(optsTag + '[value="ANY"]').prop('selected', true);
+    }
+
     $.each($(optsTag), function() {
       ButtonSelection.activity.buttonLimits[player][limitid][$(this).val()] = 
         false;
