@@ -282,6 +282,14 @@ input::-webkit-inner-spin-button {
     margin: 0;
 }
 
+/* some iOS browsers draw nearly invisible borders on unstyled inputs */
+@supports (-webkit-touch-callout: none) {
+    input[type='text'], input[type='number'], input[type='password'],
+    textarea {
+        border: 1px solid #767676;
+    }
+}
+
 input.player1_toggle {
     margin-left: 80px;
 }
@@ -350,6 +358,7 @@ select.center {
     color: blue;
     margin: 4px;
     cursor: default;
+    touch-action: manipulation;
 }
 
 .die_img {
@@ -499,13 +508,13 @@ span.skill_title {
 span.skill_desc {
     border-bottom: 1px dotted #000000;
     text-decoration: none;
-    cursor: default;
+    cursor: pointer;
 }
 
 span.prefs_desc {
     border-bottom: 1px dotted #000000;
     text-decoration: none;
-    cursor: default;
+    cursor: pointer;
 }
 
 span.suit_black {
@@ -530,7 +539,20 @@ span.info_icon {
     font-size: 0.6em;
     display: inline-block;
     width: 1em;
-    cursor: default;
+    cursor: pointer;
+}
+
+div.help_box {
+    text-align: left;
+    white-space: pre-line;
+    max-width: 40em;
+    margin: 0.5em auto;
+    padding: 0.3em;
+    border: 1px solid #000080;
+}
+
+div.help_box:empty {
+    display: none;
 }
 
 .unselected_player {
